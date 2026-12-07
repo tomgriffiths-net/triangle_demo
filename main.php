@@ -1,9 +1,10 @@
 <?php
-//Your Settings can be read here: settings::read('myArray/settingName') = $settingValue;
-//Your Settings can be saved here: settings::set('myArray/settingName',$settingValue,$overwrite = true/false);
 class triangle_demo{
     public static function command($line):void{
-        $milliseconds = time::millistamp();
+        if(!is_numeric($line)){
+            echo "Invalid number\n";
+            return;
+        }
 
         $file = "packages/triangle_demo/triangles/t$line.txt";
 
@@ -36,9 +37,13 @@ class triangle_demo{
         }
         //
 
+        $milliseconds = microtime(true);
+
         $moveSeed = 0;
         $lastSum = 0;
         $laststring = "";
+        $bestMoves = "";
+        $lastShowTime = microtime(true);
         while($laststring !== str_repeat("1",$rows-1)){
             $laststring = str_pad(decbin($moveSeed),$rows-1,"0",STR_PAD_LEFT);
             $moves = str_split($laststring);
@@ -50,7 +55,11 @@ class triangle_demo{
                 $bestMoves = $moves;
             }
 
-            self::showTriangle($numbers,$moves,$sum,$lastSum,true);
+            $currentTime = microtime(true);
+            if($currentTime - $lastShowTime > 0.04){
+                self::showTriangle($numbers,$moves,$sum,$lastSum,true);
+                $lastShowTime = $currentTime;
+            }
 
             $moveSeed++;
             //break;
@@ -62,8 +71,8 @@ class triangle_demo{
 
         end:
 
-        $timeTaken = time::millistamp() - $milliseconds;
-        echo "\nTime taken: " . $timeTaken/1000 . "s\n";
+        $timeTaken = microtime(true) - $milliseconds;
+        echo "\nTime taken: " . $timeTaken . "s\n";
     }//Run when base command is class name, $line is anything after base command (string). e.g. > [base command] [$line]
     //public static function init():void{}//Run at startup
 

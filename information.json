@@ -1,9 +1,12 @@
 {
     "id": "triangle_demo",
-    "name": "Number triangle sum demo",
     "version": "1.3.0",
     "author": "tom",
-    "description": "",
+    "name": "Number triangle sum demo",
     "dependencies": [],
-    "operatingSystems": []
+    "minCliVersion": "2.2.0",
+    "minPhpVersion": "8.3.0",
+    "operatingSystems": [],
+    "architectures": [],
+    "description": ""
 }
